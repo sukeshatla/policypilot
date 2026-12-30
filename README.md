@@ -1,12 +1,16 @@
 # PolicyPilot
 
-![ci](https://github.com/YOUR_USERNAME/policypilot/actions/workflows/ci.yml/badge.svg)
+![ci](https://github.com/sukeshatla/policypilot/actions/workflows/ci.yml/badge.svg)
 
 **A human-in-the-loop policy review copilot.** Someone submits a request; an AI agent checks it against a written policy, cites the evidence, and lists what is missing; **a human reviewer makes the decision**. The AI recommends, it never approves or denies.
 
 PolicyPilot is a side project (a working prototype). The implemented domain is **healthcare prior authorization**, and the design is domain-neutral: any workflow of the form *"request + written policy, a person must decide"* fits the same pipeline, for example loan exceptions, procurement or expense approvals, and compliance reviews. A new domain is a new folder under `data/` (policy text + criteria), not a rewrite.
 
 ![Architecture](docs/images/architecture.png)
+
+![Review page: recommendation and criteria](docs/images/review-top.png)
+![Review page: decision](docs/images/review.png)
+![Review queue](docs/images/queue.png)
 
 ## What it shows
 - **Agentic workflow** in LangGraph: extract facts, retrieve policy, evaluate criteria, draft, guardrails, retry once, safe fallback.
@@ -84,14 +88,12 @@ cd java-ai/springai-explainer    && mvn test          # 5 tests with a scripted 
 | Part | Status |
 |---|---|
 | Agent: 47 pytest tests, plus a live HTTP check (401 without key, notes absent from logs) | Run and passing |
-| Backend: 17 tests (unit and full-stack MockMvc on H2) | Run and passing |
-| Frontend (Vite): typecheck and production build | Run and passing |
-| CI on GitHub Actions: agent, backend, frontend | Passing on the previous (Next.js) frontend; re-check after pushing this version |
-| Docker Compose stack end to end | Verified on the previous frontend; re-run `scripts/start.sh` with this one |
-| **Java AI examples (LangChain4j, Spring AI)** | **Written, not yet compiled or run.** Run `mvn test` in each folder. Fix any version or API drift, then update this row |
+| Backend: 17 tests (unit and full-stack MockMvc on H2) | Run and passing (Dec 30, 2026) |
+| Frontend (Vite): typecheck and production build | Run and passing (Dec 30, 2026) |
+| CI on GitHub Actions: agent, backend, frontend, java-ai | Passing |
+| Docker Compose stack end to end, plus `scripts/smoke.sh` (login, analyze, role check, decision, audit) | Run locally and passing (Dec 30, 2026) |
+| Java AI examples (LangChain4j, Spring AI): 5 tests each | Run and passing (Dec 30, 2026) |
 | Anthropic, OpenAI, Azure providers | **Not run against live keys.** Tests use the mock provider and a scripted fake model |
-
-Update the last rows to match what you actually ran on your machine before you present this.
 
 ## Production gaps (say these out loud)
 Real identity provider (OIDC/SSO) instead of seeded test users; a BAA and data-handling review before any real PHI goes to a model vendor; real embeddings (pgvector) instead of hashed TF-IDF; evaluation on real, labeled data; regex PII masking is a safety net, not a guarantee; appeals, document upload and OCR; rate limiting and tracing.
