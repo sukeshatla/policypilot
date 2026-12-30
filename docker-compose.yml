@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: priorauth
+      POSTGRES_USER: priorauth
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-priorauth}
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U priorauth"]
+      interval: 5s
+      retries: 10
+
+  agent:
+    build: { context: ., dockerfile: agent/Dockerfile }
+    environment:
+      AGENT_API_KEY: ${AGENT_API_KEY:-dev-agent-key}
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      EXTRACTION_MODE: ${EXTRACTION_MODE:-rules}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-5-5}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+      AZURE_OPENAI_DEPLOYMENT: ${AZURE_OPENAI_DEPLOYMENT:-}
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      retries: 6
+
+  backend:
+    build: ./backend
+    depends_on:
+      db: { condition: service_healthy }
+      agent: { condition: service_healthy }
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/priorauth
+      DB_USER: priorauth
+      DB_PASSWORD: ${DB_PASSWORD:-priorauth}
+      AGENT_URL: http://agent:8000
+      AGENT_API_KEY: ${AGENT_API_KEY:-dev-agent-key}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-me-dev-only-secret-change-me}
+      CORS_ALLOWED_ORIGIN: http://localhost:3000
+    ports: ["8080:8080"]
+
+  frontend:
+    build: ./frontend
+    depends_on: [backend]
+    ports: ["3000:3000"]
+
+volumes:
+  dbdata:

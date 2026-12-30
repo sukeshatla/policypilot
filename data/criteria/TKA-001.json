@@ -1,0 +1,7 @@
+[
+  {"id": "TKA-C1", "text": "Advanced osteoarthritis on imaging (Kellgren-Lawrence grade 3 or 4)", "sections": ["TKA-2"]},
+  {"id": "TKA-C2", "text": "At least 12 weeks of conservative treatment including physical therapy and NSAIDs or an injection", "sections": ["TKA-3"]},
+  {"id": "TKA-C3", "text": "Functional limitation of daily activities is documented", "sections": ["TKA-4"]},
+  {"id": "TKA-C4", "text": "Body mass index is below 40", "sections": ["TKA-5"]},
+  {"id": "TKA-C5", "text": "No active infection is documented", "sections": ["TKA-6"]}
+]

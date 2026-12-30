@@ -1,0 +1,36 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: prior-auth-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/priorauth}
+    username: ${DB_USER:priorauth}
+    password: ${DB_PASSWORD:priorauth}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+app:
+  jwt:
+    # Must be at least 32 characters. Override in any real deployment.
+    secret: ${JWT_SECRET:dev-only-secret-change-me-dev-only-secret-change-me}
+    ttl-minutes: ${JWT_TTL_MINUTES:60}
+  agent:
+    base-url: ${AGENT_URL:http://localhost:8000}
+    api-key: ${AGENT_API_KEY:dev-agent-key}
+    connect-timeout-ms: 2000
+    read-timeout-ms: 20000
+  seed-users:
+    # Seeded test accounts for the prototype. Replace with a real identity provider (OIDC) for production use.
+    requester-password: ${SEED_REQUESTER_PASSWORD:requester123}
+    reviewer-password: ${SEED_REVIEWER_PASSWORD:reviewer123}
+  cors:
+    allowed-origin: ${CORS_ALLOWED_ORIGIN:http://localhost:3000}

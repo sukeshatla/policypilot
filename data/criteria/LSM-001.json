@@ -1,0 +1,5 @@
+[
+  {"id": "LSM-C1", "text": "Qualifying diagnosis or symptoms are documented", "sections": ["LSM-2"]},
+  {"id": "LSM-C2", "text": "At least 6 weeks of conservative therapy is documented, or a red flag is present", "sections": ["LSM-3", "LSM-4"]},
+  {"id": "LSM-C3", "text": "No lumbar MRI in the last 12 months, unless new or worsening neurologic symptoms", "sections": ["LSM-5"]}
+]

@@ -1,0 +1,6 @@
+digraph G {
+  rankdir=TB; fontname="Helvetica"; node [fontname="Helvetica", shape=box, style="rounded,filled", fillcolor="#eef3ff", color="#2457d6", fontsize=11]; edge [fontname="Helvetica", fontsize=9];
+  s [label="start", shape=circle, fillcolor="#ffffff"]; e [label="end", shape=doublecircle, fillcolor="#ffffff"];
+  a [label="extract_facts"]; b [label="retrieve_policy\n(RAG, CPT filter)"]; c [label="evaluate_criteria\nMET / NOT_MET / UNKNOWN"]; d [label="draft\n(template or LLM)"]; g [label="guardrails", fillcolor="#fff7e0", color="#b26a00"]; f [label="fallback\n(template)", fillcolor="#fde4e1", color="#b42318"];
+  s -> a -> b -> c -> d -> g; g -> e [label="pass"]; g -> d [label="fail, retries left", style=dashed]; g -> f [label="fail, none left"]; f -> e;
+}

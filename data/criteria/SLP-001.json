@@ -1,0 +1,5 @@
+[
+  {"id": "SLP-C1", "text": "At least one sleep apnea symptom is documented", "sections": ["SLP-2"]},
+  {"id": "SLP-C2", "text": "Epworth score of 10 or higher, or a related condition, is documented", "sections": ["SLP-3"]},
+  {"id": "SLP-C3", "text": "An attended in-lab study is justified over a home sleep apnea test", "sections": ["SLP-4"]}
+]

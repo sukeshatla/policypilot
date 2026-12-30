@@ -1,0 +1,14 @@
+digraph G {
+  rankdir=TB; fontname="Helvetica"; node [fontname="Helvetica", shape=box, style="rounded,filled", fillcolor="#eef3ff", color="#2457d6", fontsize=11]; edge [fontname="Helvetica", fontsize=9, color="#555555"];
+  user [label="Requester /\nReviewer", shape=ellipse, fillcolor="#ffffff"];
+  ui [label="React + TypeScript (Vite)\nsubmit, review, decide, audit"];
+  api [label="Spring Boot 3 (Java 21)\nREST, JWT roles, validation,\nworkflow, audit, PII masking", fillcolor="#e3f4e8", color="#157347"];
+  db [label="PostgreSQL\nrequests, audit\n(Flyway)", shape=cylinder, fillcolor="#fff7e0", color="#b26a00"];
+  subgraph cluster_agent { label="Python agent (FastAPI + LangGraph)"; style="rounded"; color="#8a8f98"; fontsize=11;
+    ex [label="extract facts"]; rag [label="RAG: retrieve\npolicy sections"]; rules [label="rules engine\n(decides outcome)"]; llm [label="LLM gateway\nmock | Anthropic |\nOpenAI | Azure OpenAI"]; gr [label="guardrails\n(validate output)"]; }
+  java [label="Java AI examples\nLangChain4j and Spring AI\n(explainer + draft guard)", fillcolor="#f3e8ff", color="#6b3fa0", style="rounded,filled,dashed"];
+  user -> ui; ui -> api [label="/api (same origin)"]; api -> db;
+  api -> ex [label="masked notes +\nage + sex\nX-API-Key"];
+  ex -> rag -> rules -> llm -> gr; gr -> llm [label="retry once", style=dashed]; gr -> rules [style=invis];
+  java -> llm [label="same job in Java", style=dashed, constraint=false];
+}

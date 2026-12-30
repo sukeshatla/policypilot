@@ -1,0 +1,7 @@
+digraph G {
+  rankdir=TB; fontname="Helvetica"; node [fontname="Helvetica", shape=box, style="rounded,filled", fillcolor="#eef3ff", color="#2457d6", fontsize=10]; edge [fontname="Helvetica", fontsize=9];
+  n1 [label="1. Requester submits request (React)"]; n2 [label="2. Spring Boot validates, stores SUBMITTED, writes audit"]; n3 [label="3. Requester clicks Run analysis"];
+  n4 [label="4. Backend masks PII, sends masked notes + age + sex to the agent"]; n5 [label="5. Agent: extract, retrieve policy, rules decide, draft, guardrails"];
+  n6 [label="6. Backend stores result, status ANALYZED, writes audit"]; n7 [label="7. Reviewer opens request: criteria, evidence, citations"]; n8 [label="8. Reviewer decides (reason required for deny / request info)"]; n9 [label="9. Decision + whether AI was followed written to audit", fillcolor="#dcf3e5", color="#157347"];
+  n1->n2->n3->n4->n5->n6->n7->n8->n9;
+}

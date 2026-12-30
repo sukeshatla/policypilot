@@ -1,0 +1,6 @@
+digraph G {
+  rankdir=LR; fontname="Helvetica"; node [fontname="Helvetica", shape=box, style="rounded,filled", fillcolor="#eef3ff", color="#2457d6", fontsize=11]; edge [fontname="Helvetica", fontsize=9];
+  S [label="SUBMITTED"]; A [label="ANALYZED\n(awaiting review)", fillcolor="#fff1d6", color="#b26a00"];
+  P [label="APPROVED", fillcolor="#dcf3e5", color="#157347"]; D [label="DENIED", fillcolor="#fde4e1", color="#b42318"]; I [label="INFO_REQUESTED", fillcolor="#e3ecfd"];
+  S -> A [label="analyze"]; A -> A [label="re-run"]; A -> P [label="reviewer: APPROVE"]; A -> D [label="reviewer: DENY + reason"]; A -> I [label="reviewer: REQUEST_INFO + reason"]; I -> A [label="analyze again"];
+}

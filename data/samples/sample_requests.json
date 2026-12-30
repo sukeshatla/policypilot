@@ -1,0 +1,130 @@
+[
+  {
+    "key": "lsm-approve",
+    "label": "Lumbar MRI: criteria met",
+    "expected": "APPROVE_RECOMMENDED",
+    "memberId": "MBR-100234",
+    "memberName": "Jordan Rivera",
+    "dateOfBirth": "1971-03-14",
+    "sex": "F",
+    "cpt": "72148",
+    "icd10": [
+      "M54.16"
+    ],
+    "serviceDescription": "MRI lumbar spine without contrast",
+    "urgency": "ROUTINE",
+    "clinicalNotes": "Jordan Rivera, DOB 03/14/1971, presents with low back pain radiating to the left leg for 10 weeks. Treated with physical therapy for 8 weeks and naproxen with partial relief only. Straight leg raise positive on the left. No prior lumbar imaging. Denies bowel or bladder dysfunction. Contact 919-555-0142."
+  },
+  {
+    "key": "lsm-info",
+    "label": "Lumbar MRI: missing information",
+    "expected": "INFO_NEEDED",
+    "memberId": "MBR-100871",
+    "memberName": "Casey Morgan",
+    "dateOfBirth": "1984-09-02",
+    "sex": "M",
+    "cpt": "72148",
+    "icd10": [
+      "M54.5"
+    ],
+    "serviceDescription": "MRI lumbar spine without contrast",
+    "urgency": "ROUTINE",
+    "clinicalNotes": "Casey Morgan reports low back pain after lifting at work. Tried ibuprofen and rest. Exam shows mild paraspinal tenderness. Requesting MRI."
+  },
+  {
+    "key": "lsm-review",
+    "label": "Lumbar MRI: therapy too short",
+    "expected": "NEEDS_CLINICAL_REVIEW",
+    "memberId": "MBR-101552",
+    "memberName": "Taylor Brooks",
+    "dateOfBirth": "1990-12-01",
+    "sex": "F",
+    "cpt": "72148",
+    "icd10": [
+      "M54.50"
+    ],
+    "serviceDescription": "MRI lumbar spine without contrast",
+    "urgency": "ROUTINE",
+    "clinicalNotes": "Taylor Brooks has low back pain for 3 weeks. Started physical therapy 3 weeks ago and takes ibuprofen. No prior MRI. No red flag symptoms. Requesting MRI to guide treatment."
+  },
+  {
+    "key": "lsm-redflag",
+    "label": "Lumbar MRI: red flag, urgent",
+    "expected": "APPROVE_RECOMMENDED",
+    "memberId": "MBR-102004",
+    "memberName": "Alex Kim",
+    "dateOfBirth": "1962-06-23",
+    "sex": "M",
+    "cpt": "72148",
+    "icd10": [
+      "M51.26"
+    ],
+    "serviceDescription": "MRI lumbar spine without contrast",
+    "urgency": "URGENT",
+    "clinicalNotes": "Alex Kim, 2 days of severe low back pain with saddle anesthesia and new urinary retention. Progressive left foot drop on exam. No prior lumbar MRI. Suspected cauda equina syndrome."
+  },
+  {
+    "key": "tka-approve",
+    "label": "Knee replacement: criteria met",
+    "expected": "APPROVE_RECOMMENDED",
+    "memberId": "MBR-103310",
+    "memberName": "Morgan Ellis",
+    "dateOfBirth": "1958-02-11",
+    "sex": "F",
+    "cpt": "27447",
+    "icd10": [
+      "M17.11"
+    ],
+    "serviceDescription": "Total knee arthroplasty, right",
+    "urgency": "ROUTINE",
+    "clinicalNotes": "Morgan Ellis has right knee osteoarthritis. X-ray shows Kellgren-Lawrence grade 4 changes. Completed 4 months of physical therapy, daily NSAIDs and two corticosteroid injections with minimal relief. Pain limits walking and she has difficulty climbing stairs. BMI 31. No active infection."
+  },
+  {
+    "key": "tka-bmi",
+    "label": "Knee replacement: BMI 42",
+    "expected": "NEEDS_CLINICAL_REVIEW",
+    "memberId": "MBR-103987",
+    "memberName": "Sam Patel",
+    "dateOfBirth": "1966-08-30",
+    "sex": "M",
+    "cpt": "27447",
+    "icd10": [
+      "M17.12"
+    ],
+    "serviceDescription": "Total knee arthroplasty, left",
+    "urgency": "ROUTINE",
+    "clinicalNotes": "Sam Patel has left knee osteoarthritis, Kellgren-Lawrence grade 3. Completed 5 months of physical therapy with NSAIDs and a steroid injection. Cannot walk more than one block and has difficulty with stairs. BMI 42. No infection."
+  },
+  {
+    "key": "slp-hsat",
+    "label": "Sleep study: home test preferred",
+    "expected": "NEEDS_CLINICAL_REVIEW",
+    "memberId": "MBR-104455",
+    "memberName": "Riley Chen",
+    "dateOfBirth": "1979-04-17",
+    "sex": "M",
+    "cpt": "95810",
+    "icd10": [
+      "G47.33"
+    ],
+    "serviceDescription": "Attended polysomnography",
+    "urgency": "ROUTINE",
+    "clinicalNotes": "Riley Chen reports loud snoring and witnessed apneas. Epworth Sleepiness Scale score 13. History of hypertension. No lung or neuromuscular disease. Requesting in-lab sleep study."
+  },
+  {
+    "key": "unknown-cpt",
+    "label": "No automated policy (CPT 70553)",
+    "expected": "NEEDS_CLINICAL_REVIEW",
+    "memberId": "MBR-105001",
+    "memberName": "Jamie Fox",
+    "dateOfBirth": "1975-01-09",
+    "sex": "F",
+    "cpt": "70553",
+    "icd10": [
+      "R51.9"
+    ],
+    "serviceDescription": "MRI brain with and without contrast",
+    "urgency": "ROUTINE",
+    "clinicalNotes": "Jamie Fox has persistent headaches for 3 months. Neurologic exam normal. Requesting brain MRI."
+  }
+]
